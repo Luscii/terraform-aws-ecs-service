@@ -6,7 +6,7 @@ Fargate on Linux supports today: ephemeral (in-task scratch), EFS,
 and S3 Files.
 
 For the decision guide ("which type for which job?") and the per-type
-prose walkthrough, see [../../docs/volumes.md](../../docs/volumes.md).
+prose walkthrough, see [docs/volumes.md](https://github.com/Luscii/terraform-aws-ecs-service/blob/main/docs/volumes.md).
 
 ## Table of Contents
 

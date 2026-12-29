@@ -44,7 +44,8 @@ use here are the same names referenced in `mountPoints`.
 
 ```hcl
 module "service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service?ref=<version>"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
 
   # ... usual inputs (name, context, vpc_id, subnets, cluster, cpu, memory)
 
