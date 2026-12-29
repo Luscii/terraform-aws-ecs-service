@@ -147,7 +147,7 @@ mount_points = [
 CamelCase keys to match the rest of the ECS-JSON container surface
 (`port_mappings`, `log_configuration`). Volume declaration shape and
 the IAM auto-attach behaviour live in [volumes.md](volumes.md) (and
-the prose guide at [../../docs/volumes.md](../../docs/volumes.md)).
+the prose guide at [docs/volumes.md](https://github.com/Luscii/terraform-aws-ecs-service/blob/main/docs/volumes.md)).
 
 ## Health Check
 

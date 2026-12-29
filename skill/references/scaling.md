@@ -198,7 +198,8 @@ The output object contains:
 
 ```hcl
 module "api" {
-  source = "github.com/Luscii/terraform-aws-ecs-service?ref=<version>"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
   # ...
 
   scaling = {

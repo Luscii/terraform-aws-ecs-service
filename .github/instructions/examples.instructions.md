@@ -49,7 +49,8 @@ Provide a basic example showing the absolute minimum required configuration.
 
 ```terraform
 module "basic_service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
 
   name            = "my-service"
   ecs_cluster_name = "production"
@@ -106,7 +107,8 @@ module "label" {
 }
 
 module "advanced_service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
 
   name             = module.label.name
   ecs_cluster_name = "production"
@@ -191,7 +193,8 @@ For modules with distinct use cases, provide additional inline examples:
 
 ```terraform
 module "internal_service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
 
   # ... configuration
 
