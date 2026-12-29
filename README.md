@@ -1,6 +1,27 @@
 # terraform-aws-ecs-service
 Create a ECS (fargate) service following Luscii standards
 
+## Usage
+
+From 2.0.3 on, every release is in our private Terraform registry:
+
+```terraform
+module "service" {
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
+
+  # ...
+}
+```
+
+`terraform init` then needs a login to the registry:
+[on your own machine or in GitHub Actions](https://github.com/OmronHealthCare-OHI/terraform-credentials-registry#readme).
+A published version can't be changed or removed, so to correct one, release a new
+one.
+
+Without a login, use the module from GitHub:
+`git::https://github.com/Luscii/terraform-aws-ecs-service?ref=2.0.3`.
+
 ## Examples
 
 ### With Load Balancer

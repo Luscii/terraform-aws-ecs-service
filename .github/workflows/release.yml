@@ -2,14 +2,17 @@ name: Release
 on:
   release:
     types:
-      - published
-
-concurrency:
-  group: ci-release
-  cancel-in-progress: true
+      # A full release was published, or a pre-release became one. Not
+      # `published`: that misses the second, and also fires for a pre-release.
+      - released
 
 jobs:
   promote_release:
+    # Not for the whole workflow: a newer release must not cancel the publishing
+    # of the one before it.
+    concurrency:
+      group: ci-release
+      cancel-in-progress: true
     uses: ./.github/workflows/promote-release.yml
     with:
       type: latest
@@ -30,3 +33,32 @@ jobs:
           name: ${{ github.event.repository.name }} (${{ github.event.release.tag_name }})
           version: ${{ github.event.release.tag_name }}
           links: ${{ github.event.release.html_url }}
+
+  validate:
+    uses: ./.github/workflows/validate.yml
+    # What validate.yml asks for. A caller has to grant at least that.
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    secrets:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # A published version can never be changed or removed, so only validated code
+  # gets there. Running this again is safe: the action stops when this is no
+  # longer the release, and the registry accepts the same content once more.
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # to check out the code
+      id-token: write # to log in to the registry
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      # The version is the release's tag.
+      - name: Publish to the Terraform registry
+        uses: OmronHealthCare-OHI/terraform-credentials-registry/publish@1
