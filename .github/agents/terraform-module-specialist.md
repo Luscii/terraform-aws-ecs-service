@@ -97,9 +97,9 @@ Follow this strict priority order when selecting modules and providers:
   - `Luscii/terraform-aws-ecs-service`
   - `Luscii/terraform-aws-load-balancer`
   - `Luscii/terraform-aws-service-secrets`
-- **Source format:** `github.com/Luscii/terraform-{provider}-{name}`
+- **Source format:** `registry.connectstudios.com/luscii/{name}/{provider}`, or `github.com/Luscii/terraform-{provider}-{name}` when it isn't there
 - **Always prefer** Luscii modules over any third-party alternatives
-- **Note:** Luscii modules are NOT published to Terraform Registry, only available via GitHub
+- **Note:** Luscii modules are never in the public Terraform Registry. Some, such as this one, are in our private registry, `registry.connectstudios.com`; the others are only on GitHub
 
 **Priority 2 - Official HashiCorp Providers:**
 - **Registry format:** `hashicorp/{provider}` (e.g., `hashicorp/aws`, `hashicorp/google`)
@@ -120,7 +120,8 @@ Follow this strict priority order when selecting modules and providers:
 
 **Luscii Modules:**
 - Check available versions/tags on GitHub
-- Use specific version refs when stable: `?ref=v1.2.3`
+- From our private registry: `version = "~> 2.0"`
+- From GitHub: use specific version refs when stable: `?ref=1.2.3`
 - Document version in comments
 
 **Providers:**
@@ -131,21 +132,29 @@ Follow this strict priority order when selecting modules and providers:
 **CloudPosse Label:**
 - Always use version `0.25.0` (Luscii standard)
 
-#### C. GitHub-Only Module Distribution
+#### C. Module Distribution
 
-**Important:** Luscii does NOT use Terraform Registry. All modules are distributed via GitHub.
+**Important:** Luscii does NOT use the public Terraform Registry. Use our private registry, `registry.connectstudios.com`, for a module that is in it, and GitHub for the others.
 
 **Correct Source Format:**
 ```terraform
+# In our private registry
 module "ecs_service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service?ref=v2.1.0"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
+  # ...
+}
+
+# Not in it yet
+module "service_secrets" {
+  source = "github.com/Luscii/terraform-aws-service-secrets?ref=<version>"
   # ...
 }
 ```
 
 **Incorrect (DON'T USE):**
 ```terraform
-# ❌ NOT USED - Luscii modules are not in Terraform Registry
+# ❌ NOT USED - without a host name, this is the public Terraform Registry
 module "ecs_service" {
   source = "Luscii/ecs-service/aws"
   # ...
@@ -474,10 +483,11 @@ When asked to use or find a module:
    - Review README for capabilities
    - Check available versions/tags
 
-3. **Use GitHub Source:**
+3. **Use Our Private Registry, or GitHub if the Module Isn't in It:**
    ```terraform
    module "resource" {
-     source = "github.com/Luscii/terraform-{provider}-{name}?ref=v1.0.0"
+     source  = "registry.connectstudios.com/luscii/{name}/{provider}"
+     version = "~> 1.0"
      # ...
    }
    ```
@@ -537,7 +547,7 @@ Before considering work complete:
 - [ ] `terraform validate` passes
 - [ ] `checkov` security scan completed
 
-**Note:** Documentation and examples are handled by specialist agents and should not be included in your checklist.Registry source for Luscii modules (GitHub only)
+**Note:** Documentation and examples are handled by specialist agents and should not be included in your checklist.
 6. **Always** include `context` and `name` variables
 7. **Always** follow alphabetical ordering for variables/outputs
 8. **Never** hardcode sensitive values
@@ -546,7 +556,7 @@ Before considering work complete:
 2. **Always** use CloudPosse label module v0.25.0 for naming/tagging
 3. **Always** prioritize Luscii modules (GitHub source) over third-party
 4. **Always** use official HashiCorp providers
-5. **Never** use Terraform Registry source for Luscii modules (GitHub only)
+5. **Never** use the public Terraform Registry for Luscii modules (our private registry or GitHub)
 6. **Always** include `context` and `name` variables
 7. **Always** follow alphabetical ordering for variables/outputs
 8. **Never** hardcode sensitive values

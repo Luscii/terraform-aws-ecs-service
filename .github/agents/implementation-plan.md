@@ -267,7 +267,7 @@ tags: [terraform, module, infrastructure, etc.]
 
 - **GUD-001**: Prioritize Luscii modules over third-party (`Luscii/terraform-{provider}-{resource}`)
 - **GUD-002**: Use official HashiCorp providers
-- **GUD-003**: GitHub source for Luscii modules (not Terraform Registry)
+- **GUD-003**: Luscii modules from our private registry (`registry.connectstudios.com`), or from GitHub when they aren't in it
 
 ## 2. Implementation Steps
 

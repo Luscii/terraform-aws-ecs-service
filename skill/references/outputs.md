@@ -189,7 +189,8 @@ resource "aws_security_group_rule" "allow_from_api" {
 
 ```terraform
 module "worker_service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service?ref=<version>"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
   # ...
   container_definitions = [{
     name  = "worker"

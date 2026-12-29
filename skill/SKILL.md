@@ -19,7 +19,8 @@ Integrates `terraform-aws-ecs-service` into Terraform configurations to deploy A
 
 ```terraform
 module "my_service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service?ref=<version>"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
 
   context = module.label.context
   name    = "my-service"
@@ -62,7 +63,11 @@ module "my_service" {
 }
 ```
 
-**Source:** Luscii modules are distributed via GitHub, NOT the Terraform Registry. Always use `github.com/Luscii/terraform-aws-ecs-service?ref=<version>`.
+**Source:** use this module from our private Terraform registry, `registry.connectstudios.com`, with a `version`. It is not in the public Terraform Registry.
+
+- `terraform init` needs a login to the registry: [on your own machine or in GitHub Actions](https://github.com/OmronHealthCare-OHI/terraform-credentials-registry#readme).
+- If the repository runs Checkov, pin an exact version, such as `2.0.3`. With a range, Checkov skips the module without saying so.
+- Not every Luscii module is in the registry yet. The others still come from GitHub.
 
 ## Integration Workflow
 
@@ -86,7 +91,8 @@ Every service requires these inputs:
 
 ```terraform
 module "my_service" {
-  source = "github.com/Luscii/terraform-aws-ecs-service?ref=<version>"
+  source  = "registry.connectstudios.com/luscii/ecs-service/aws"
+  version = "~> 2.0"
 
   context          = module.label.context  # CloudPosse label context
   name             = "api"                 # Service name
@@ -197,7 +203,7 @@ ephemeral (in-task scratch), Amazon EFS, and Amazon S3 Files. Default
 is `var.volumes = {}` — skip this step if your service doesn't need
 mounted storage.
 
-**Decision shortcuts (full guide at [../docs/volumes.md](../docs/volumes.md)):**
+**Decision shortcuts (full guide at [docs/volumes.md](https://github.com/Luscii/terraform-aws-ecs-service/blob/main/docs/volumes.md)):**
 
 - **Scratch dir shared between containers in the same task** → `type = "ephemeral"`. No external resource, no IAM.
 - **Persistent shared filesystem across many tasks** (patient data, content cache) → `type = "efs"`.
@@ -255,7 +261,7 @@ mounted storage.
 - EFS file system + mount targets + their security group allowing TCP/2049 from `module.<name>.security_group_id`
 - S3 bucket + S3 Files file system + Mountpoint-for-S3 access point + KMS key
 
-Full schema, IAM grant matrix, and validation rules at [references/volumes.md](references/volumes.md). Decision guide and per-type configuration walkthrough at [../docs/volumes.md](../docs/volumes.md).
+Full schema, IAM grant matrix, and validation rules at [references/volumes.md](references/volumes.md). Decision guide and per-type configuration walkthrough at [docs/volumes.md](https://github.com/Luscii/terraform-aws-ecs-service/blob/main/docs/volumes.md).
 
 ### Step 6: Set Up Scaling (If Needed)
 
@@ -363,4 +369,4 @@ Common validation errors:
 - **[references/container-definitions.md](references/container-definitions.md)** — Full container definition schema
 - **[references/volumes.md](references/volumes.md)** — Task definition volumes (ephemeral / EFS / S3 Files), mount points, IAM auto-attach
 - **[references/scaling.md](references/scaling.md)** — Auto-scaling configuration details
-- **[../docs/volumes.md](../docs/volumes.md)** — Volume selection guide + per-type prose walkthrough
+- **[docs/volumes.md](https://github.com/Luscii/terraform-aws-ecs-service/blob/main/docs/volumes.md)** — Volume selection guide + per-type prose walkthrough

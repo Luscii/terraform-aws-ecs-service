@@ -87,7 +87,7 @@ When providing your own roles, the module still attaches policies by role name:
 
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
-| `volumes` | `map(object)` | `{}` | Task definition volumes, keyed by name. Each entry picks a `type` (`ephemeral` / `efs` / `s3files`) plus a matching sub-block. See [volumes.md](volumes.md) for the full schema, IAM grant matrix, and validation rules; see [../../docs/volumes.md](../../docs/volumes.md) for the decision guide. |
+| `volumes` | `map(object)` | `{}` | Task definition volumes, keyed by name. Each entry picks a `type` (`ephemeral` / `efs` / `s3files`) plus a matching sub-block. See [volumes.md](volumes.md) for the full schema, IAM grant matrix, and validation rules; see [docs/volumes.md](https://github.com/Luscii/terraform-aws-ecs-service/blob/main/docs/volumes.md) for the decision guide. |
 
 Containers consume declared volumes via the new `mount_points` field on `container_definitions[*]` — see [container-definitions.md](container-definitions.md#mount-points). A `sourceVolume` that doesn't reference a declared `var.volumes` key fails plan at the task definition's precondition.
 
